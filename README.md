@@ -1,0 +1,5 @@
+- `trainer.py`: Parallelized training code for training the DQN model for each cooperation level
+- `runner.ipynb`: Interactive notebook tracking each experimentation, including hyperparameter search
+- `helpers.py`: Various helper functions used in training
+- `evaluation.ipynb` & `evaluation-Copy2.ipynb`: Notebook used for running evaluations on trained model
+- `custom_vehicles.py`: Class definitions for vehicles used in each of the cooperation scenarios

@@ -80,23 +80,37 @@ def train_dqn_for_level(
     return model, run_dir
 
 
-def generate_config(coop_level: int) -> dict:
-   return {
+def generate_config(coop_level: int, duration: int = 100, traffic_count: int = 15) -> dict:
+    """
+    Generates the environment config.
+    
+    Args:
+        coop_level: Level of cooperation (1-5)
+        duration: Episode length in steps (Default 100 to prevent timeouts)
+        traffic_count: Number of cars to SPAWN (Default 15). 
+                       Lower this to 5 or 10 to test easier scenarios.
+    """
+    return {
+        # 1. Global Environment Settings
+        "duration": duration,       # Fixes the "Timeout" bug
+        "vehicles_count": traffic_count, # Controls actual traffic density
+        "vehicles_density": 1,      # Linear density
+        
+        # 2. Reward Shaping (Optional: Encourage Merging)
+        # "collision_reward": -5,    # Penalty for crashing
+        # "right_lane_reward": 0.5,  # Reward for being in the rightmost MAIN lane
+        # "high_speed_reward": 0.4,  # Reward for driving fast (encourages merging)
+        # "reward_speed_range": [20, 30],
+
+        # 3. Observation Settings (MUST MATCH TRAINED MODEL)
         "observation": {
             "type": "Kinematics",
-            "vehicles_count": 15,
-            #"features": ["presence", "x", "y", "vx", "vy", "cos_h", "sin_h"],
-            # "features_range": {
-            #     "x": [-100, 100],
-            #     "y": [-100, 100],
-            #     "vx": [-20, 20],
-            #     "vy": [-20, 20]
-            # },
+            "vehicles_count": 15,  
             "normalize": True,
             "relative": True,
-            #"order": "sorted"
         },
-        # see custom_vehicles module for definitions
+        
+        # 4. Background Traffic Behavior
         "other_vehicles_type": f"custom_vehicles.CustomCoop{coop_level}IDMVehicle"
     }
 
